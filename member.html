@@ -10,6 +10,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+/* Preview: two postdoctoral researcher cards; original card style retained. */
+.members-grid.members-grid--postdoc { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
+.member-photo--tien { display: block; position: relative; overflow: hidden; }
+.member-photo--tien img { display: block; position: absolute; width: 350%; height: auto; max-width: none; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+@media (max-width: 640px) { .members-grid.members-grid--postdoc { grid-template-columns: 1fr; } }
+/* Member roster update: retain approved components, adjust only affected grids. */
+.members-grid.members-grid--research-professors { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.member-photo--jeon { object-position: 50% 36%; }
+.members-grid.members-grid--grad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 1024px) { .members-grid.members-grid--research-professors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .members-grid.members-grid--research-professors, .members-grid.members-grid--grad { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
 
@@ -72,7 +85,7 @@
     <!-- ── Research Professors ── -->
     <h3 class="member-category fade-in">Research Professors</h3>
 
-    <div class="members-grid" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="members-grid members-grid--research-professors">
       <div class="member-card fade-in">
         <img class="member-photo" src="assets/images/members/lee-junghan.png" alt="LEE, Jung Han">
         <div class="member-name">LEE, Jung Han</div>
@@ -96,12 +109,24 @@
         <div class="member-role">Research Professor</div>
         <div class="member-field">Molecular Oncology (Liver Cancer &amp; Immunotherapy). Mechanisms of anti-tumor immune resistance in HCC. Molecular-based functional studies via in vitro and in vivo platforms.</div>
       </div>
+
+      <div class="member-card fade-in">
+        <img class="member-photo member-photo--jeon" src="assets/images/members/jeon-sungmin.jpg" alt="JEON, Sung Min">
+        <div class="member-name">JEON, Sung Min</div>
+        <div class="member-name-kr">전성민</div>
+        <div class="member-role">Research Professor</div>
+        <div class="member-field">
+          Biological safety evaluation of medical devices.
+          Efficacy testing of electrochemotherapy-related medical devices.
+          Studies on the antimicrobial activity and prevention of biomaterial-associated infection.
+        </div>
+      </div>
     </div>
 
-    <!-- ── Postdoctoral Researcher ── -->
-    <h3 class="member-category fade-in">Postdoctoral Researcher</h3>
+    <!-- ── Postdoctoral Researchers ── -->
+    <h3 class="member-category fade-in">Postdoctoral Researchers</h3>
 
-    <div class="members-grid" style="grid-template-columns: 1fr; max-width: 380px;">
+    <div class="members-grid members-grid--postdoc">
       <div class="member-card fade-in">
         <img class="member-photo" src="assets/images/members/arjaree.png" alt="Arjaree Jobdeedamrong">
         <div class="member-name">Arjaree Jobdeedamrong</div>
@@ -112,6 +137,15 @@
           Immune regulation in cancer (e.g., PD-L1).
           Functional nanocarrier design for targeted therapy.
         </div>
+      </div>
+
+      <div class="member-card fade-in">
+        <div class="member-photo member-photo--tien">
+          <img src="assets/images/members/thuy-tien-trinh.jpg" alt="Dr. Thuy-Tien T. Trinh">
+        </div>
+        <div class="member-name">Dr. Thuy-Tien T. Trinh</div>
+        <div class="member-role">Postdoctoral Researcher</div>
+        <div class="member-field">Dr. Thuy-Tien T. Trinh is a researcher bridging infectious diseases, virology, rapid diagnostics, vaccine immunology, and biomaterials—now expanding her work into cancer immunotherapy. Drawing on experience in quantum-dot and peptide-based detection, viral pathogenesis, and engineered tissue-remodeling platforms (such as acellular dermal matrices and microneedle systems), her lab focuses on translating immune-modulating and material-based strategies into next-generation therapies.</div>
       </div>
     </div>
 
@@ -155,14 +189,6 @@
             <li>Neuronal differentiation models (SH-SY5Y), cellular senescence, neural circuit-based systems, and multi-omics data interpretation</li>
           </ul>
         </div>
-      </div>
-
-      <div class="member-card fade-in">
-        <img class="member-photo" src="assets/images/members/junhyun.png" alt="Junhyun">
-        <div class="member-name">Park Jun Hyeon</div>
-        <div class="member-name-kr">박준현</div>
-        <div class="member-role">Master Candidate</div>
-        <div class="member-field">Microbead-based drug delivery systems</div>
       </div>
 
       <div class="member-card fade-in">
